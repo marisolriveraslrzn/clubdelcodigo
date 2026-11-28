@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misión Scratch • Prototipos de Octa y Valen</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 50%, #fdf4ff 100%);
+      color: #1e293b;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .scratch-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 8px 0 #e2e8f0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .scratch-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 11px 0 #cbd5e1;
+    }
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+    .step-check:checked + span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeSlide 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-4 sm:px-6 lg:px-8">
+
+  <!-- Notificación Toast (reemplaza alert) -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-2xl shadow-2xl border border-emerald-400/50 flex items-center gap-2">
+    <span>✅</span>
+    <span id="toast-msg">¡Copiado!</span>
+  </div>
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- ==================== ENCABEZADO ==================== -->
+    <header class="rounded-3xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            <span>🐱</span>
+            <span>Videojuegos 2 • Actividad en Scratch</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+            ¡Probá y editá la idea de tu juego!
+          </h1>
+          <p class="text-orange-50 text-sm sm:text-base max-w-2xl">
+            Esta clase vas a explorar un prototipo armado en Scratch basado en tu idea. Jugalo, metete en los bloques, cambiá lo que quieras y contame qué te gusta y qué cambiarías.
+          </p>
+        </div>
+        <button id="btn-back" onclick="showSelector()" class="hidden btn-3d self-start sm:self-center shrink-0 bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/30 text-white font-display font-bold text-sm px-4 py-2.5 rounded-2xl cursor-pointer">
+          ⬅ Cambiar alumno
+        </button>
+      </div>
+      <!-- Decoración -->
+      <div class="absolute -right-8 -bottom-10 w-40 h-40 bg-white/15 rounded-full blur-2xl"></div>
+    </header>
+
+    <!-- ==================== PANTALLA 1: SELECTOR DE ALUMNO ==================== -->
+    <section id="selector-view" class="fade-in space-y-5">
+      <div class="text-center">
+        <h2 class="text-2xl font-bold text-slate-800">Elegí tu nombre para empezar 👇</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tarjeta Octa -->
+        <div class="scratch-card scratch-card-hover rounded-3xl p-6 flex flex-col justify-between border-cyan-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-4xl">🏝️</span>
+              <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-3 py-1 rounded-full">Proyecto Final</span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900">Misión de Octa</h3>
+            <p class="text-sm font-semibold text-cyan-700">Isla, dinosaurios y arreglar el bote</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Probalo en Scratch, fijate cómo funciona la idea del Nivel 1, reinventalo para probar tus propios cambios y anotá qué te sirve para tu juego final.
+            </p>
+          </div>
+          <button onclick="openMission('octa')" class="btn-3d mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-display font-bold text-lg shadow-md cursor-pointer">
+            ▶ Entrar al juego de Octa
+          </button>
+        </div>
+
+        <!-- Tarjeta Valen -->
+        <div class="scratch-card scratch-card-hover rounded-3xl p-6 flex flex-col justify-between border-emerald-200">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-4xl">🐾</span>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">Proyecto Final</span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900">Misión de Valen</h3>
+            <p class="text-sm font-semibold text-emerald-700">Mike y el rescate de animales</p>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Probalo en Scratch, mirá cómo están pensadas las vidas, los puntos y el rescate, reinventalo para editarlo y anotá qué te gusta y qué cambiarías.
+            </p>
+          </div>
+          <button onclick="openMission('valen')" class="btn-3d mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-display font-bold text-lg shadow-md cursor-pointer">
+            ▶ Entrar al juego de Valen
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: MISIÓN INDIVIDUAL ==================== -->
+    <section id="mission-view" class="hidden fade-in space-y-6">
+
+      <!-- Paso 1: Jugar y Abrir en Scratch -->
+      <div class="scratch-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="mission-emoji" class="text-3xl">🏝️</span>
+            <div>
+              <h2 id="mission-title" class="text-2xl font-bold text-slate-900">Prototipo para Octa</h2>
+              <p id="mission-subtitle" class="text-sm text-slate-500">Paso 1: Probá la idea y después abrila en Scratch</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a id="link-scratch-play" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-bold text-sm px-4 py-2.5 rounded-2xl shadow-sm">
+              <span>🐱</span> Abrir en Scratch
+            </a>
+            <a id="link-scratch-editor" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-sm px-4 py-2.5 rounded-2xl shadow-sm">
+              <span>🛠️</span> Ver por dentro / Editar
+            </a>
+          </div>
+        </div>
+
+        <!-- Reproductor embebido de Scratch -->
+        <div class="rounded-2xl overflow-hidden border-2 border-slate-200 bg-slate-100 relative">
+          <div class="w-full aspect-[4/3] max-h-[480px]">
+            <iframe
+              id="scratch-iframe"
+              src=""
+              allowtransparency="true"
+              class="w-full h-full border-0"
+              frameborder="0"
+              scrolling="no"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3 text-sm text-amber-950">
+          <span class="text-xl shrink-0">💡</span>
+          <p>
+            <strong>¿Cómo guardar tus cambios?</strong> Tocá el botón <strong>"Abrir en Scratch"</strong>, iniciá sesión con tu cuenta y apretá el botón verde <strong>"Reinventar" (Remix)</strong>. Así te queda tu propia copia para modificar todo sin miedo a romper nada.
+          </p>
+        </div>
+      </div>
+
+      <!-- Paso 2: Desafíos rápidos de edición -->
+      <div class="scratch-card rounded-3xl p-5 sm:p-7 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-indigo-600 text-white font-display font-bold text-lg flex items-center justify-center">2</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Desafíos para probar en Scratch</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Tildá los que vayas probando en tu copia</p>
+          </div>
+        </div>
+
+        <div id="challenges-list" class="space-y-3">
+          <!-- Se completa dinámicamente según Octa o Valen -->
+        </div>
+      </div>
+
+      <!-- Paso 3: Ficha de feedback para el profe -->
+      <div class="scratch-card rounded-3xl p-5 sm:p-7 space-y-4 border-indigo-200">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-emerald-600 text-white font-display font-bold text-lg flex items-center justify-center">3</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Tu devolución de diseñador</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Completá estas preguntas y copiá el texto para mandárselo a tu profe</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="ans-like" class="block text-sm font-bold text-emerald-800 mb-1">
+              👍 1. ¿Qué cosas de este prototipo SÍ te gustaron y querés mantener?
+            </label>
+            <textarea id="ans-like" rows="2" placeholder="Ej: Me gustó cómo se mueve el personaje, el fondo, la idea de los puntos..." class="w-full rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none p-3 text-sm bg-slate-50"></textarea>
+          </div>
+
+          <div>
+            <label for="ans-change" class="block text-sm font-bold text-rose-800 mb-1">
+              🔧 2. ¿Qué cosas NO te convencieron o cambiarías?
+            </label>
+            <textarea id="ans-change" rows="2" placeholder="Ej: Quiero que sea más difícil, cambiar el diseño de los enemigos, otra cámara..." class="w-full rounded-2xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none p-3 text-sm bg-slate-50"></textarea>
+          </div>
+
+          <div>
+            <label for="ans-edit" class="block text-sm font-bold text-indigo-800 mb-1">
+              ✨ 3. ¿Qué lograste editar en Scratch o qué idea nueva se te ocurrió?
+            </label>
+            <textarea id="ans-edit" rows="2" placeholder="Ej: Le cambié el color al personaje, agregué un sonido o pensé en un nivel 2..." class="w-full rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none p-3 text-sm bg-slate-50"></textarea>
+          </div>
+
+          <div>
+            <label for="ans-link" class="block text-sm font-bold text-slate-700 mb-1">
+              🔗 4. (Opcional) Pegá acá el link de tu versión reinventada (Remix) en Scratch:
+            </label>
+            <input id="ans-link" type="text" placeholder="https://scratch.mit.edu/projects/..." class="w-full rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none p-3 text-sm bg-slate-50" />
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button onclick="copyFeedback()" class="btn-3d flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-display font-bold text-base shadow-lg cursor-pointer flex items-center justify-center gap-2">
+              <span>📋</span> Copiar mis respuestas para el profe
+            </button>
+            <button onclick="clearAnswers()" class="btn-3d py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
+              Limpiar
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS DE CADA PROYECTO EN SCRATCH
+    // =========================================================================
+    const missions = {
+      octa: {
+        name: 'Octa',
+        emoji: '🏝️',
+        title: 'Prototipo de Octa • Isla y Bote',
+        subtitle: 'Probá la idea de supervivencia, explorá los bloques y editá lo que quieras',
+        projectId: '1445403918',
+        challenges: [
+          'Jugá una partida completa para ver cómo se siente moverse por la isla y cumplir el objetivo.',
+          'Entrá con "Ver por dentro" y mirá qué bloques controlan al protagonista y a los peligros.',
+          'Probá cambiar al menos 1 cosa en tu copia (Reinventar): la velocidad, un disfraz, el escenario o un sonido.',
+          'Pensá si te gustaría agregar más piezas del bote, otro dinosaurio o alguna trampa nueva.'
+        ]
+      },
+      valen: {
+        name: 'Valen',
+        emoji: '🐾',
+        title: 'Prototipo de Valen • Mike y los Animales',
+        subtitle: 'Probá la idea de rescate, explorá los bloques y editá lo que quieras',
+        projectId: '1445408393',
+        challenges: [
+          'Jugá una partida completa para probar a Mike, la barra de vida y cómo se salvan los animales.',
+          'Entrá con "Ver por dentro" y mirá cómo están programados los puntos y el daño.',
+          'Probá cambiar al menos 1 cosa en tu copia (Reinventar): el aspecto de Mike, la cantidad de puntos, la velocidad o un sonido.',
+          'Pensá qué nuevos animales, niveles o peligros te gustaría sumar a tu juego final.'
+        ]
+      }
+    };
+
+    let activeStudent = null;
+
+    // =========================================================================
+    // NAVEGACIÓN ENTRE SELECTOR Y MISIÓN
+    // =========================================================================
+    function openMission(studentKey) {
+      activeStudent = studentKey;
+      const data = missions[studentKey];
+
+      // Actualizar encabezado de misión y enlaces de Scratch
+      document.getElementById('mission-emoji').textContent = data.emoji;
+      document.getElementById('mission-title').textContent = data.title;
+      document.getElementById('mission-subtitle').textContent = data.subtitle;
+
+      const baseUrl = `https://scratch.mit.edu/projects/${data.projectId}/`;
+      document.getElementById('link-scratch-play').href = baseUrl;
+      document.getElementById('link-scratch-editor').href = `${baseUrl}editor/`;
+      document.getElementById('scratch-iframe').src = `${baseUrl}embed`;
+
+      // Cargar desafíos personalizados
+      const list = document.getElementById('challenges-list');
+      list.innerHTML = '';
+      data.challenges.forEach((text) => {
+        const label = document.createElement('label');
+        label.className = 'flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 cursor-pointer transition';
+        label.innerHTML = `
+          <input type="checkbox" class="step-check mt-1 w-5 h-5 rounded accent-indigo-600 cursor-pointer shrink-0">
+          <span class="text-sm text-slate-700 leading-relaxed">${text}</span>
+        `;
+        list.appendChild(label);
+      });
+
+      // Mostrar vista de misión
+      document.getElementById('selector-view').classList.add('hidden');
+      document.getElementById('mission-view').classList.remove('hidden');
+      document.getElementById('btn-back').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSelector() {
+      // Detener el iframe al volver al menú para que no siga sonando
+      document.getElementById('scratch-iframe').src = '';
+      document.getElementById('mission-view').classList.add('hidden');
+      document.getElementById('btn-back').classList.add('hidden');
+      document.getElementById('selector-view').classList.remove('hidden');
+      activeStudent = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // COPIAR RESPUESTAS PARA EL PROFE
+    // =========================================================================
+    function copyFeedback() {
+      if (!activeStudent) return;
+      const data = missions[activeStudent];
+      const like = document.getElementById('ans-like').value.trim() || '(sin completar)';
+      const change = document.getElementById('ans-change').value.trim() || '(sin completar)';
+      const edit = document.getElementById('ans-edit').value.trim() || '(sin completar)';
+      const link = document.getElementById('ans-link').value.trim();
+
+      let summary = `🎮 Actividad Scratch - ${data.name}\n`;
+      summary += `👍 Lo que SÍ me gustó: ${like}\n`;
+      summary += `🔧 Lo que cambiaría: ${change}\n`;
+      summary += `✨ Qué edité / ideas nuevas: ${edit}`;
+      if (link) {
+        summary += `\n🔗 Link de mi Remix: ${link}`;
+      }
+
+      // Copiar usando execCommand para compatibilidad en iframes
+      const temp = document.createElement('textarea');
+      temp.value = summary;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      showToast('¡Respuestas copiadas! Ya podés pegarlas y mandarlas a tu profe.');
+    }
+
+    function clearAnswers() {
+      document.getElementById('ans-like').value = '';
+      document.getElementById('ans-change').value = '';
+      document.getElementById('ans-edit').value = '';
+      document.getElementById('ans-link').value = '';
+      showToast('Formulario limpio.');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
